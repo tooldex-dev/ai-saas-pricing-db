@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tool-dex.com/schemas/ai-saas-pricing-db/tools.schema.json",
+  "title": "AI & SaaS Pricing Database (ToolDEX)",
+  "type": "array",
+  "minItems": 90,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "slug",
+      "name",
+      "category",
+      "official_url",
+      "pricing_model",
+      "has_free_tier",
+      "starting_paid_usd_month",
+      "self_hostable",
+      "license_type",
+      "pricing_summary_en",
+      "pricing_summary_ja",
+      "last_verified",
+      "tooldex_url_en",
+      "tooldex_url_ja"
+    ],
+    "properties": {
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "type": "string",
+        "enum": [
+          "ai-automation",
+          "dev-tools",
+          "design",
+          "marketing",
+          "productivity"
+        ]
+      },
+      "official_url": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "pricing_model": {
+        "type": "string",
+        "enum": [
+          "freemium",
+          "paid",
+          "free",
+          "open-source",
+          "usage-based",
+          "custom"
+        ]
+      },
+      "has_free_tier": {
+        "type": "boolean"
+      },
+      "starting_paid_usd_month": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "self_hostable": {
+        "type": "boolean"
+      },
+      "license_type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "pricing_summary_en": {
+        "type": "string",
+        "minLength": 1
+      },
+      "pricing_summary_ja": {
+        "type": "string",
+        "minLength": 1
+      },
+      "last_verified": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "tooldex_url_en": {
+        "type": "string",
+        "pattern": "^https://tool-dex\\.com/[a-z0-9-]+/$"
+      },
+      "tooldex_url_ja": {
+        "type": "string",
+        "pattern": "^https://tool-dex\\.com/ja/[a-z0-9-]+/$"
+      }
+    }
+  }
+}
